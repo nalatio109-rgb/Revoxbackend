@@ -13,6 +13,7 @@ import adminRouter from './routes/admin.js';
 import authRouter from './routes/auth.js';
 import productsRouter from './routes/products.js';
 import reviewsRouter from './routes/reviews.js';
+import articlesRouter from './routes/articles.js';
 import { jsonDb } from './db/jsonDb.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -60,6 +61,7 @@ app.use('/api/admin', adminRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/products', productsRouter);
 app.use('/api/reviews', reviewsRouter);
+app.use('/api/articles', articlesRouter);
 
 // Initialize server & database
 async function startServer() {
@@ -118,6 +120,7 @@ async function startServer() {
     await jsonDb.initCollection('newsletter', []);
     await jsonDb.initCollection('products', []);
     await jsonDb.initCollection('reviews', []);
+    await jsonDb.initCollection('articles', []);
   }
 
   // 3. Khởi động lắng nghe cổng
